@@ -42,13 +42,6 @@ export default function Shell({ children }) {
 
   return (
     <>
-      <header>
-        <h1>{L("🎓 Students IS Education Platform", "🎓 منصة طلاب نظم المعلومات")}</h1>
-        <p>{L("Al-Bayan University", "جامعة البيان")}</p>
-        <p>{L("College of Computer Science & IT", "كلية علوم الحاسوب وتقانة المعلومات")}</p>
-        <p>{L("Information Systems Department", "قسم نظم المعلومات")}</p>
-      </header>
-
       <nav>
         <Link href="/" className={is("/") ? "active" : ""}>{L("🏠 Home", "🏠 الرئيسية")}</Link>
         <Link href="/tasks/" className={is("/tasks") ? "active" : ""}>{L("📝 Tasks", "📝 مهامي")}</Link>
@@ -62,6 +55,12 @@ export default function Shell({ children }) {
           {L("Sign out", "تسجيل خروج")}
         </button>
       </nav>
+
+      <header>
+        <p>{L("Information Systems Department", "قسم نظم المعلومات")} · {L("Al-Bayan University", "جامعة البيان")}</p>
+        <h1>{L("Students IS Education Platform", "منصة طلاب نظم المعلومات")}</h1>
+        <p>{L("College of Computer Science & IT", "كلية علوم الحاسوب وتقانة المعلومات")}</p>
+      </header>
 
       <GlobalSearch />
 

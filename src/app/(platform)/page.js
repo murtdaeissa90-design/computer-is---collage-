@@ -80,6 +80,11 @@ export default function HomePage() {
               </span>
               <div className="icon">{s.icon}</div>
               <h3>{s.name}</h3>
+              <div className="chips">
+                <span>{L("Lectures", "محاضرات")}</span>
+                <span>{L("Exams", "امتحانات")}</span>
+                <span>{L("Questions", "أسئلة")}</span>
+              </div>
             </Link>
           );
         })}
