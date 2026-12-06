@@ -128,13 +128,13 @@ export default function ChatWidget() {
       </button>
 
       {open && (
-        <section className="chat-panel" aria-label={L("Students IS Assistant", "مساعد Students IS")}>
+        <section className="chat-panel" aria-label={L("Students IS Assistant", "مساعد منصة طلاب نظم المعلومات")}>
           <div className="chat-head">
             <span className="chat-av" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M5 5.5h14a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2h-6.5L8 20.5V17H5a2 2 0 0 1-2-2V7.5a2 2 0 0 1 2-2z" /><path d="M12 8.2l.9 2 2 .9-2 .9-.9 2-.9-2-2-.9 2-.9z" fill="currentColor" stroke="none" /></svg>
             </span>
             <span className="chat-head-t">
-              <b>{L("Students IS Assistant", "مساعد Students IS")}</b>
+              <b>{L("Students IS Assistant", "مساعد منصة طلاب نظم المعلومات")}</b>
               <small><i className="chat-dot" />{L("Ask anything about the platform", "اسألني عن أي شيء في المنصة")}</small>
             </span>
           </div>

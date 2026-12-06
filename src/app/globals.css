@@ -1,7 +1,7 @@
 :root{
     --navy:#173b67;
     --navy-deep:#0f2a4a;
-    --teal:#16806a;
+    --teal:#2f6fe4;
     --gold:#e3b04b;
     --bg:#f2f5fa;
     --card:#ffffff;
@@ -39,7 +39,7 @@ header{
     overflow:hidden;
     background:
         radial-gradient(circle at 12% 20%,rgba(227,176,75,.22),transparent 38%),
-        radial-gradient(circle at 90% 80%,rgba(22,128,106,.35),transparent 42%),
+        radial-gradient(circle at 90% 80%,rgba(47,111,228,.35),transparent 42%),
         linear-gradient(135deg,var(--navy-deep),var(--navy));
     color:white;
     text-align:center;
@@ -203,7 +203,7 @@ body.dark nav button:hover, body.dark nav a:hover{background:#7db7ff;color:#0f14
     display:flex;align-items:center;justify-content:center;
     font-size:38px;
     border-radius:22px;
-    background:linear-gradient(135deg,rgba(23,59,103,.10),rgba(22,128,106,.12));
+    background:linear-gradient(135deg,rgba(23,59,103,.10),rgba(47,111,228,.12));
 }
 .subject h3{color:var(--accent);font-size:17px;font-weight:600;margin-bottom:10px;}
 .fav-star{
@@ -776,19 +776,19 @@ body.dark nav .nb-panel button.nb-item.new{background:rgba(125,183,255,.10);}
     --g-bg:rgba(255,255,255,.58);--g-bg2:rgba(255,255,255,.38);--g-bd:rgba(255,255,255,.78);
     --g-sh:0 12px 40px rgba(23,59,103,.24);--g-chip:rgba(23,59,103,.08);--g-ac:#173b67;
     --g-user:linear-gradient(135deg,#2a62a8,#173b67);
-    --g-head:linear-gradient(135deg,rgba(23,59,103,.93),rgba(22,128,106,.8));
+    --g-head:linear-gradient(135deg,rgba(23,59,103,.93),rgba(47,111,228,.8));
 }
 body.dark .chat-fab,body.dark .chat-panel{
     --g-bg:rgba(30,40,56,.58);--g-bg2:rgba(255,255,255,.07);--g-bd:rgba(255,255,255,.16);
     --g-sh:0 12px 40px rgba(0,0,0,.55);--g-chip:rgba(125,183,255,.12);--g-ac:#7db7ff;
     --g-user:linear-gradient(135deg,#3b82d6,#2a62a8);
-    --g-head:linear-gradient(135deg,rgba(23,59,103,.88),rgba(22,128,106,.58));
+    --g-head:linear-gradient(135deg,rgba(23,59,103,.88),rgba(47,111,228,.58));
 }
 .chat-fab{
     position:fixed;bottom:18px;inset-inline-end:18px;z-index:60;
     width:46px;height:46px;border-radius:16px;border:1px solid rgba(255,255,255,.45);cursor:pointer;
     display:grid;place-items:center;color:#fff;
-    background:linear-gradient(135deg,#2a62a8 0%,#16806a 100%);
+    background:linear-gradient(135deg,#2a62a8 0%,#2f6fe4 100%);
     box-shadow:0 8px 22px rgba(23,59,103,.38),inset 0 1px 0 rgba(255,255,255,.35);
     transition:transform .2s,box-shadow .2s;
 }
@@ -902,3 +902,81 @@ body.dark .qz{--q-bg:rgba(30,40,56,.6);--q-bg2:rgba(255,255,255,.06);--q-bd:rgba
 .qz-o.no .qz-l{background:var(--q-no);color:#fff;}.qz-o.no .qz-tag{color:var(--q-no);}
 .qz-o.dim{opacity:.55;}
 @media(max-width:480px){.qz-top{padding:14px;}.qz-q{padding:14px;}}
+
+
+/* ================================================================
+   واجهة زجاجية v1.4 — أزرق متدرج + ذهبي (فوق الأنماط السابقة، بنفس الخطوط)
+   ================================================================ */
+:root{
+    --glass:rgba(255,255,255,.55);
+    --glass-bd:rgba(255,255,255,.8);
+    --glass-sh:0 8px 28px rgba(23,59,103,.12),inset 0 1px 0 rgba(255,255,255,.85);
+    --grad:linear-gradient(135deg,#173b67,#2f6fe4);
+    --gold-grad:linear-gradient(135deg,#e3b04b,#f3d28a);
+}
+body.dark{
+    --glass:rgba(30,40,56,.55);
+    --glass-bd:rgba(255,255,255,.14);
+    --glass-sh:0 8px 28px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08);
+}
+body{
+    background:
+        radial-gradient(520px 520px at 100% -4%,rgba(23,59,103,.30),transparent 70%),
+        radial-gradient(560px 560px at -6% 38%,rgba(47,111,228,.26),transparent 70%),
+        radial-gradient(340px 340px at 42% 10%,rgba(227,176,75,.28),transparent 70%),
+        linear-gradient(160deg,#e6eef9 0%,#eef3f9 45%,#e8eefc 100%);
+    background-attachment:fixed;
+}
+body.dark{
+    background:
+        radial-gradient(520px 520px at 100% -4%,rgba(47,111,228,.22),transparent 70%),
+        radial-gradient(340px 340px at 42% 10%,rgba(227,176,75,.12),transparent 70%),
+        var(--bg);
+    background-attachment:fixed;
+}
+header{
+    background:
+        radial-gradient(circle at 12% 20%,rgba(227,176,75,.30),transparent 38%),
+        radial-gradient(circle at 90% 80%,rgba(47,111,228,.45),transparent 42%),
+        linear-gradient(135deg,#0f2a4a,#173b67 55%,#2f6fe4);
+}
+header h1::after{
+    content:"";display:block;width:72px;height:4px;margin:14px auto 0;
+    border-radius:4px;background:var(--gold-grad);
+}
+header p:nth-of-type(1){
+    background:rgba(255,255,255,.14);
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+}
+nav,.semester-tabs,.search input,.subject,.material,.file,.exam-card,.upload-card,.about{
+    background:var(--glass);
+    -webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);
+    border:1px solid var(--glass-bd);
+    box-shadow:var(--glass-sh);
+}
+.search input{border-radius:30px;}
+.search input:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(227,176,75,.22);}
+nav a.active{background:var(--grad);box-shadow:0 4px 12px rgba(23,59,103,.30);}
+body.dark nav a.active{background:#7db7ff;}
+.sem-btn.active{background:var(--grad);box-shadow:0 4px 14px rgba(23,59,103,.32);}
+.title h2::after{background:var(--gold-grad);}
+.subject::before{background:linear-gradient(90deg,#173b67,#2f6fe4,#e3b04b);}
+.subject:hover,.material:hover{border-color:var(--gold);}
+.icon,.material-icon{
+    background:var(--grad);color:#fff;
+    box-shadow:0 8px 20px rgba(23,59,103,.28);
+}
+.exam-card.urgent{border-color:#c0392b;}
+.fav-star.active{filter:drop-shadow(0 0 4px rgba(227,176,75,.6));}
+.back,.exam-card button,.upload-card button{background:var(--grad);}
+.exam-card button:hover,.upload-card button:hover,.task-add button:hover{background:var(--gold-grad);color:#2b2004;}
+footer{background:linear-gradient(135deg,#0f2a4a,#173b67 60%,#2f6fe4);}
+footer::before{background:var(--gold-grad);}
+.chat-fab{
+    background:var(--grad);
+    border:2px solid var(--gold);
+}
+.chat-head{background:linear-gradient(135deg,rgba(15,42,74,.95),rgba(47,111,228,.85));}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+    nav,.semester-tabs,.search input,.subject,.material,.file,.exam-card,.upload-card,.about{background:var(--card);}
+}
