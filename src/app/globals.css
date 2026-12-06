@@ -1006,8 +1006,9 @@ header p:nth-of-type(2){font-size:14px;margin-top:10px;}
 .icon,.material-icon{background:rgba(47,111,228,.12);color:inherit;box-shadow:inset 0 0 0 1px rgba(47,111,228,.22);}
 .chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px;}
 .chips span{
-    font-family:var(--ff-ar-ui);font-size:12px;font-weight:600;color:var(--accent);
+    font-size:12px;font-weight:600;color:var(--accent);
     background:rgba(47,111,228,.10);border:1px solid rgba(47,111,228,.18);
     padding:3px 10px;border-radius:99px;
 }
 @media(max-width:600px){header{padding:34px 16px 4px;}header h1{font-size:28px;}}
+[dir=rtl] .chips span{font-family:var(--ff-ar-ui);}
