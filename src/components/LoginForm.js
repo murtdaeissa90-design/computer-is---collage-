@@ -161,7 +161,7 @@ export default function LoginForm({ mode = "student" }) {
           </svg>
         </div>
         <div className="lg-brand-text">
-          <div className="lg-brand-name" dir="ltr">Students IS</div>
+          <div className="lg-brand-name" dir="auto">{L("Students IS", "طلاب نظم المعلومات")}</div>
           <div className="lg-brand-sub">
             {L("Al-Bayan University · Information Systems", "جامعة البيان · قسم نظم المعلومات")}
           </div>

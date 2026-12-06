@@ -43,7 +43,7 @@ export default function Shell({ children }) {
   return (
     <>
       <header>
-        <h1>{L("🎓 Students IS Education Platform", "🎓 منصة Students IS التعليمية")}</h1>
+        <h1>{L("🎓 Students IS Education Platform", "🎓 منصة طلاب نظم المعلومات")}</h1>
         <p>{L("Al-Bayan University", "جامعة البيان")}</p>
         <p>{L("College of Computer Science & IT", "كلية علوم الحاسوب وتقانة المعلومات")}</p>
         <p>{L("Information Systems Department", "قسم نظم المعلومات")}</p>
@@ -69,7 +69,7 @@ export default function Shell({ children }) {
 
       <footer>
         <p id="footerLogo" onClick={onLogoTap} style={{ cursor: "default", userSelect: "none" }}>
-          🎓 Students IS Education Platform
+          {L("🎓 Students IS Education Platform", "🎓 منصة طلاب نظم المعلومات")}
         </p>
         <p className="contact">
           👤 Murtda eissa | ✉️ Murtdaeissa90@gmail.com
