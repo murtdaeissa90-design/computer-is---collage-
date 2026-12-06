@@ -31,6 +31,8 @@ Students IS gathers the study material of the Information Systems department (le
 
 <table>
   <tr>
+    <td align="center"><img src="docs/screenshots/home-light-ar.png" alt="Home, light mode, Arabic" width="220" /><br /><sub>Home (light)</sub></td>
+    <td align="center"><img src="docs/screenshots/home-dark-ar.png" alt="Home, dark mode, Arabic" width="220" /><br /><sub>Home (dark)</sub></td>
     <td align="center"><img src="docs/screenshots/assistant-light.png" alt="Glass assistant, light mode" width="220" /><br /><sub>Glass assistant (light)</sub></td>
     <td align="center"><img src="docs/screenshots/assistant-dark-ar.png" alt="Glass assistant, dark mode, Arabic" width="220" /><br /><sub>Glass assistant (dark, Arabic)</sub></td>
     <td align="center"><img src="docs/screenshots/questions-light.png" alt="Review questions, light mode" width="220" /><br /><sub>Review questions (light)</sub></td>
