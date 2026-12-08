@@ -123,7 +123,50 @@ function csv(rows) {
 }
 
 /** إحصاءات الأدمن v2: ملخص مع مقارنة بالفترة السابقة، رسم يومي، ساعات الذروة، المواد، الملفات */
-export default function AdminStats() {
+const DONUT_COLORS = ["#173b67", "#2f6fe4", "#e3b04b", "#9fb6d8"];
+
+/** دائرة بيانية: حصة كل مادة من النشاط (دخول + تنزيل) — أعلى 3 مواد + "أخرى" */
+function Donut({ subjects, L }) {
+  const rows = subjects.map((r) => ({ name: r.subject, v: n(r.views) + n(r.downloads) })).filter((r) => r.v > 0);
+  const total = rows.reduce((a, r) => a + r.v, 0);
+  if (!total) return null;
+  const top = rows.slice(0, 3);
+  const rest = rows.slice(3).reduce((a, r) => a + r.v, 0);
+  const parts = rest > 0 ? [...top, { name: L("Others", "أخرى"), v: rest }] : top;
+  const R = 52, C = 2 * Math.PI * R;
+  let off = 0;
+  return (
+    <div className="st-list sx-donut">
+      <h3 className="st-title">{L("Subjects' share of activity", "حصة المواد من النشاط")}</h3>
+      <div className="sx-donut-body">
+        <svg viewBox="0 0 140 140" width="132" height="132" role="img" aria-label={L("Activity share chart", "رسم حصة المواد")}>
+          {parts.map((p, i) => {
+            const len = (C * p.v) / total;
+            const el = (
+              <circle key={p.name} r={R} cx="70" cy="70" fill="none" stroke={DONUT_COLORS[i]} strokeWidth="24"
+                strokeDasharray={`${Math.max(len - 3, 0.5)} ${C - len + 3}`} strokeDashoffset={-off} transform="rotate(-90 70 70)" />
+            );
+            off += len;
+            return el;
+          })}
+          <text x="70" y="68" textAnchor="middle" className="sx-donut-n">{total.toLocaleString("en")}</text>
+          <text x="70" y="86" textAnchor="middle" className="sx-donut-l">{L("activity", "نشاط")}</text>
+        </svg>
+        <ul className="sx-donut-legend">
+          {parts.map((p, i) => (
+            <li key={p.name}>
+              <i style={{ background: DONUT_COLORS[i] }} />
+              <span>{p.name}</span>
+              <b className="mono">{Math.round((p.v / total) * 100)}%</b>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}
+
+export default function AdminStats({ compact = false }) {
   const { L, lang } = useApp();
   const [days, setDays] = useState(30);
   const [withAdmins, setWithAdmins] = useState(false);
@@ -199,7 +242,7 @@ export default function AdminStats() {
 
   return (
     <>
-      <h2 className="ad-section">{L("📊 Usage statistics", "📊 إحصاءات الاستخدام")}</h2>
+      {!compact && <h2 className="ad-section">{L("📊 Usage statistics", "📊 إحصاءات الاستخدام")}</h2>}
 
       <div className="sx-bar">
         <div className="st-periods">
@@ -246,8 +289,9 @@ export default function AdminStats() {
               sub={L("active ÷ registered", "النشطون ÷ المسجلون")} />
           </div>
 
+          <Donut subjects={subjects} L={L} />
           {state.daily.length > 0 && <Trend daily={state.daily} lang={lang} L={L} />}
-          {state.hours.length > 0 && <Hours hours={state.hours} L={L} />}
+          {!compact && state.hours.length > 0 && <Hours hours={state.hours} L={L} />}
         </div>
       )}
 
@@ -255,7 +299,7 @@ export default function AdminStats() {
         <div className="empty">{L("No activity recorded for this period.", "لا يوجد نشاط مسجّل في هذه الفترة.")}</div>
       )}
 
-      {subjects.length > 0 && (
+      {!compact && subjects.length > 0 && (
         <div className="st-list">
           <h3 className="st-title">{L("Most active subjects", "أكثر المواد نشاطاً")}</h3>
           {subjects.slice(0, 10).map((r, i) => {
@@ -279,7 +323,7 @@ export default function AdminStats() {
         </div>
       )}
 
-      {files.length > 0 && (
+      {!compact && files.length > 0 && (
         <div className="st-list">
           <h3 className="st-title">{L("Most downloaded files", "أكثر الملفات تنزيلاً")}</h3>
           {files.map((f, i) => (
@@ -292,7 +336,7 @@ export default function AdminStats() {
         </div>
       )}
 
-      {status === "ok" && !withAdmins && (
+      {!compact && status === "ok" && !withAdmins && (
         <p className="ad-note">{L("Admin activity is excluded so your own testing doesn't skew the numbers. Days follow your local time.", "نشاط الأدمن مستثنى حتى لا تؤثر تجاربك على الأرقام. الأيام بحسب توقيتك المحلي.")}</p>
       )}
     </>

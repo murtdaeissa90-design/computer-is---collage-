@@ -74,7 +74,7 @@ export default function NotificationBell() {
   return (
     <span className="nb-wrap" ref={box}>
       <button type="button" onClick={toggle} aria-label={L("Notifications", "الإشعارات")} aria-expanded={open}>
-        🔔{unread > 0 && <span className="nb-badge mono">{unread > 9 ? "9+" : unread}</span>}
+        <span className="ni-bell">🔔</span><span className="nl">{L("Alerts", "الإشعارات")}</span>{unread > 0 && <span className="nb-badge mono">{unread > 9 ? "9+" : unread}</span>}
       </button>
       {open && (
         <div className="nb-panel" role="dialog" aria-label={L("Notifications", "الإشعارات")}>

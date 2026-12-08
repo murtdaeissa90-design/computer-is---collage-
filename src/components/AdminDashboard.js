@@ -81,6 +81,9 @@ export default function AdminDashboard() {
   const [students, setStudents] = useState(null);
   const [studentQ, setStudentQ] = useState("");
   const [flashMsg, setFlashMsg] = useState("");
+  const [tab, setTab] = useState("overview");
+  const [rv, setRv] = useState("pending");
+  const [rq, setRq] = useState("");
 
   const flash = (text) => {
     setFlashMsg(text);
@@ -168,6 +171,49 @@ export default function AdminDashboard() {
     return fuzzySearch(students, studentQ, (s) => [s.full_name, s.email], 50);
   }, [students, studentQ]);
 
+  const pendingCount = Array.isArray(pending) ? pending.length : stats ? stats.pending : 0;
+
+  const ago = (iso) => {
+    if (!iso) return "";
+    const m = Math.round((Date.now() - new Date(iso).getTime()) / 60000);
+    if (!Number.isFinite(m) || m < 0) return "";
+    if (m < 1) return L("just now", "الآن");
+    if (m < 60) return L(`${m} min ago`, `قبل ${m} دقيقة`);
+    const h = Math.round(m / 60);
+    if (h < 24) return L(`${h} h ago`, `قبل ${h} ساعة`);
+    const d = Math.round(h / 24);
+    return L(`${d} d ago`, `قبل ${d} يوم`);
+  };
+
+  const filterRows = (rows) => {
+    const q = rq.trim().toLowerCase();
+    if (!q) return rows;
+    return rows.filter((r) => [r.name, r.subject, r.material].some((v) => String(v || "").toLowerCase().includes(q)));
+  };
+
+  const TABS = [
+    ["overview", L("Overview", "نظرة عامة"), <><rect x="3" y="3" width="7" height="7" rx="2" /><rect x="14" y="3" width="7" height="7" rx="2" /><rect x="3" y="14" width="7" height="7" rx="2" /><rect x="14" y="14" width="7" height="7" rx="2" /></>],
+    ["review", L("Review", "المراجعة"), <><circle cx="12" cy="12" r="9" /><path d="M8 12.5l3 3 5-6" /></>],
+    ["stats", L("Stats", "الإحصاءات"), <path d="M4 20V10M10 20V4M16 20v-8M22 20H2" />],
+    ["students", L("Students", "الطلاب"), <><circle cx="9" cy="8" r="3.5" /><path d="M2.5 20c0-3.6 3-6 6.5-6s6.5 2.4 6.5 6" /><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2.4.6 3.5 2.6 3.5 6" /></>],
+  ];
+
+  const fileCard = (row, isPending) => (
+    <div className="ad-card" key={row.id}>
+      <div className="ad-meta">{row.subject} ← {row.material}{row.created_at ? " · " + ago(row.created_at) : ""}</div>
+      <div className="ad-name">📄 {row.name}</div>
+      <button type="button" className="ad-link" onClick={() => openRow(row)}>
+        {locate(row).external ? L("⚠️ External link", "⚠️ رابط خارجي") : L("Preview file", "معاينة الملف")}
+      </button>
+      <div className="ad-actions">
+        {isPending && <button type="button" className="approve" onClick={() => approve(row)}>{L("✅ Approve", "✅ موافقة")}</button>}
+        {isPending
+          ? <button type="button" className="reject" onClick={() => remove(row)}>{L("❌ Reject", "❌ رفض")}</button>
+          : <button type="button" className="reject" onClick={() => remove(row)}>{L("🗑️ Delete permanently", "🗑️ حذف نهائي")}</button>}
+      </div>
+    </div>
+  );
+
   const empty = (t) => <div className="empty">{t}</div>;
 
   return (
@@ -188,81 +234,117 @@ export default function AdminDashboard() {
 
         {flashMsg && <div className="msg show">{flashMsg}</div>}
 
-        <div className="ad-stats">
-          <div className="ad-stat pending">
-            <div className="num mono">{stats ? stats.pending : "–"}</div>
-            <div>{L("⏳ Pending review", "⏳ بانتظار المراجعة")}</div>
-          </div>
-          <div className="ad-stat approved">
-            <div className="num mono">{stats ? stats.approved : "–"}</div>
-            <div>{L("✅ Approved", "✅ موافق عليها")}</div>
-          </div>
-          <div className="ad-stat students">
-            <div className="num mono">{Array.isArray(students) ? students.length : "–"}</div>
-            <div>{L("🎓 Students", "🎓 الطلاب")}</div>
-          </div>
-        </div>
-
-        <AdminStats />
-
-        <h2 className="ad-section">{L("⏳ Pending review", "⏳ بانتظار المراجعة")}</h2>
-        {pending === null && empty(L("Loading...", "جارٍ التحميل..."))}
-        {pending === "error" && empty(L("Could not load files. Make sure the submissions table exists and your account is an admin.", "تعذر تحميل الملفات. تأكد أن جدول submissions موجود وأن حسابك أدمن."))}
-        {Array.isArray(pending) && pending.length === 0 && empty(L("📭 No files waiting for review.", "📭 لا توجد ملفات بانتظار المراجعة."))}
-        {Array.isArray(pending) && pending.map((row) => (
-          <div className="ad-card" key={row.id}>
-            <div className="ad-meta">{row.subject} ← {row.material}</div>
-            <div className="ad-name">📄 {row.name}</div>
-            <button type="button" className="ad-link" onClick={() => openRow(row)}>
-              {locate(row).external ? L("⚠️ External link", "⚠️ رابط خارجي") : L("Preview file", "معاينة الملف")}
-            </button>
-            <div className="ad-actions">
-              <button type="button" className="approve" onClick={() => approve(row)}>{L("✅ Approve", "✅ موافقة")}</button>
-              <button type="button" className="reject" onClick={() => remove(row)}>{L("❌ Reject", "❌ رفض")}</button>
+        {tab === "overview" && (
+          <>
+            <div className="ad-attn">
+              <div className="ad-attn-n mono">{stats ? stats.pending : "–"}</div>
+              <div className="ad-attn-t">
+                <strong>{pendingCount > 0 ? L("Files waiting for your review", "ملفات بانتظار مراجعتك") : L("Nothing waiting for review ✅", "لا توجد ملفات بانتظار المراجعة ✅")}</strong>
+                {pendingCount > 0 && (
+                  <button type="button" className="ad-attn-btn" onClick={() => { setTab("review"); setRv("pending"); }}>
+                    {L("Review now", "راجِعها الآن")}
+                  </button>
+                )}
+              </div>
             </div>
-          </div>
-        ))}
 
-        <h2 className="ad-section">{L("✅ Approved files", "✅ الملفات المعتمدة")}</h2>
-        {approved === null && empty(L("Loading...", "جارٍ التحميل..."))}
-        {approved === "error" && empty(L("Could not load approved files.", "تعذر تحميل الملفات المعتمدة."))}
-        {Array.isArray(approved) && approved.length === 0 && empty(L("No approved files yet.", "لا توجد ملفات معتمدة بعد."))}
-        {Array.isArray(approved) && approved.map((row) => (
-          <div className="ad-card" key={row.id}>
-            <div className="ad-meta">{row.subject} ← {row.material}</div>
-            <div className="ad-name">📄 {row.name}</div>
-            <button type="button" className="ad-link" onClick={() => openRow(row)}>
-              {locate(row).external ? L("⚠️ External link", "⚠️ رابط خارجي") : L("Preview file", "معاينة الملف")}
-            </button>
-            <div className="ad-actions">
-              <button type="button" className="reject" onClick={() => remove(row)}>{L("🗑️ Delete permanently", "🗑️ حذف نهائي")}</button>
+            <div className="ad-stats">
+              <div className="ad-stat pending">
+                <div className="num mono">{stats ? stats.pending : "–"}</div>
+                <div>{L("⏳ Pending review", "⏳ بانتظار المراجعة")}</div>
+              </div>
+              <div className="ad-stat approved">
+                <div className="num mono">{stats ? stats.approved : "–"}</div>
+                <div>{L("✅ Approved", "✅ موافق عليها")}</div>
+              </div>
+              <div className="ad-stat students">
+                <div className="num mono">{Array.isArray(students) ? students.length : "–"}</div>
+                <div>{L("🎓 Students", "🎓 الطلاب")}</div>
+              </div>
             </div>
-          </div>
-        ))}
 
-        <h2 className="ad-section">{L("🎓 Students", "🎓 الطلاب")}</h2>
-        <input
-          type="search"
-          className="file-search"
-          value={studentQ}
-          onChange={(e) => setStudentQ(e.target.value)}
-          placeholder={L("🔎 Search a student by name or email...", "🔎 ابحث عن طالب بالاسم أو البريد...")}
-        />
-        {students === null && empty(L("Loading...", "جارٍ التحميل..."))}
-        {students === "error" && empty(L("Could not load students. Run supabase/schema.sql and make sure your account is an admin.", "تعذر تحميل الطلاب. شغّل ملف supabase/schema.sql وتأكد أن حسابك أدمن."))}
-        {Array.isArray(students) && shownStudents.length === 0 && empty(L("No students match.", "لا يوجد طلاب مطابقون."))}
-        <div className="ad-students">
-          {shownStudents.map((s) => (
-            <div className="ad-student" key={s.id}>
-              <b>{s.full_name || L("(no name)", "(بدون اسم)")}</b>
-              <span dir="ltr">{s.email}</span>
-              {s.role === "admin" && <em>{L("Admin", "أدمن")}</em>}
-            </div>
-          ))}
-        </div>
-        {Array.isArray(students) && !studentQ.trim() && students.length > 50 && (
-          <p className="ad-note">{L("Showing the latest 50. Type to search all students.", "يعرض آخر 50 طالباً. اكتب للبحث في الجميع.")}</p>
+            <AdminStats compact />
+          </>
         )}
+
+        {tab === "review" && (
+          <>
+            <div className="ad-seg" role="tablist">
+              <button type="button" role="tab" aria-selected={rv === "pending"} className={rv === "pending" ? "on" : ""} onClick={() => setRv("pending")}>
+                {L("Pending", "بانتظار المراجعة")} ({stats ? stats.pending : "–"})
+              </button>
+              <button type="button" role="tab" aria-selected={rv === "approved"} className={rv === "approved" ? "on" : ""} onClick={() => setRv("approved")}>
+                {L("Approved", "معتمدة")} ({stats ? stats.approved : "–"})
+              </button>
+            </div>
+            <input
+              type="search"
+              className="file-search"
+              value={rq}
+              onChange={(e) => setRq(e.target.value)}
+              placeholder={L("🔎 Search by file name or subject...", "🔎 ابحث باسم الملف أو المادة...")}
+            />
+
+            {rv === "pending" && (
+              <>
+                {pending === null && empty(L("Loading...", "جارٍ التحميل..."))}
+                {pending === "error" && empty(L("Could not load files. Make sure the submissions table exists and your account is an admin.", "تعذر تحميل الملفات. تأكد أن جدول submissions موجود وأن حسابك أدمن."))}
+                {Array.isArray(pending) && pending.length === 0 && empty(L("📭 No files waiting for review.", "📭 لا توجد ملفات بانتظار المراجعة."))}
+                {Array.isArray(pending) && filterRows(pending).map((row) => fileCard(row, true))}
+              </>
+            )}
+            {rv === "approved" && (
+              <>
+                {approved === null && empty(L("Loading...", "جارٍ التحميل..."))}
+                {approved === "error" && empty(L("Could not load approved files.", "تعذر تحميل الملفات المعتمدة."))}
+                {Array.isArray(approved) && approved.length === 0 && empty(L("No approved files yet.", "لا توجد ملفات معتمدة بعد."))}
+                {Array.isArray(approved) && filterRows(approved).map((row) => fileCard(row, false))}
+              </>
+            )}
+          </>
+        )}
+
+        {tab === "stats" && <AdminStats />}
+
+        {tab === "students" && (
+          <>
+            <h2 className="ad-section">{L("🎓 Students", "🎓 الطلاب")}</h2>
+            <input
+              type="search"
+              className="file-search"
+              value={studentQ}
+              onChange={(e) => setStudentQ(e.target.value)}
+              placeholder={L("🔎 Search a student by name or email...", "🔎 ابحث عن طالب بالاسم أو البريد...")}
+            />
+            {students === null && empty(L("Loading...", "جارٍ التحميل..."))}
+            {students === "error" && empty(L("Could not load students. Run supabase/schema.sql and make sure your account is an admin.", "تعذر تحميل الطلاب. شغّل ملف supabase/schema.sql وتأكد أن حسابك أدمن."))}
+            {Array.isArray(students) && shownStudents.length === 0 && empty(L("No students match.", "لا يوجد طلاب مطابقون."))}
+            <div className="ad-students">
+              {shownStudents.map((s) => (
+                <div className="ad-student" key={s.id}>
+                  <b>{s.full_name || L("(no name)", "(بدون اسم)")}</b>
+                  <span dir="ltr">{s.email}</span>
+                  {s.role === "admin" && <em>{L("Admin", "أدمن")}</em>}
+                </div>
+              ))}
+            </div>
+            {Array.isArray(students) && !studentQ.trim() && students.length > 50 && (
+              <p className="ad-note">{L("Showing the latest 50. Type to search all students.", "يعرض آخر 50 طالباً. اكتب للبحث في الجميع.")}</p>
+            )}
+          </>
+        )}
+      </div>
+
+      <div className="ad-tabs" role="tablist" aria-label={L("Control panel sections", "أقسام لوحة التحكم")}>
+        {TABS.map(([key, label, icon]) => (
+          <button key={key} type="button" role="tab" aria-selected={tab === key} className={tab === key ? "on" : ""}
+            onClick={() => setTab(key)}>
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.9"
+              strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{icon}</svg>
+            <span>{label}</span>
+            {key === "review" && pendingCount > 0 && <em>{pendingCount}</em>}
+          </button>
+        ))}
       </div>
     </div>
   );
