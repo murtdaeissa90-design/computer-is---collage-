@@ -28,12 +28,18 @@
   <tr>
     <td align="center"><img src="docs/screenshots/home-light-ar.png" alt="الرئيسية - فاتح" width="220" /><br /><sub>الرئيسية (فاتح)</sub></td>
     <td align="center"><img src="docs/screenshots/home-dark-ar.png" alt="الرئيسية - ليلي" width="220" /><br /><sub>الرئيسية (ليلي)</sub></td>
+    <td align="center"><img src="docs/screenshots/home-bottom-tabs-ar.png" alt="Bottom tab bar" width="220" /><br /><sub>Bottom tabs</sub></td>
+    <td align="center"><img src="docs/screenshots/admin-overview-ar.png" alt="Admin overview" width="220" /><br /><sub>Admin overview</sub></td>
     <td align="center"><img src="docs/screenshots/assistant-light.png" alt="المساعد الزجاجي - فاتح" width="220" /><br /><sub>المساعد الزجاجي (فاتح)</sub></td>
     <td align="center"><img src="docs/screenshots/assistant-dark-ar.png" alt="المساعد الزجاجي - ليلي" width="220" /><br /><sub>المساعد الزجاجي (ليلي)</sub></td>
     <td align="center"><img src="docs/screenshots/questions-light.png" alt="أسئلة المراجعة - فاتح" width="220" /><br /><sub>أسئلة المراجعة (فاتح)</sub></td>
     <td align="center"><img src="docs/screenshots/questions-dark-ar.png" alt="أسئلة المراجعة - ليلي" width="220" /><br /><sub>أسئلة المراجعة (ليلي)</sub></td>
   </tr>
 </table>
+
+## الخطوط
+
+الخطوط جزء من هوية المنصة: Amiri للعناوين العربية، وIBM Plex Sans Arabic للنص، وCairo للأزرار، وSora وInter وJetBrains Mono للإنجليزية والأرقام. لا تُغيَّر دون قرار صريح (انظر `CLAUDE.md`).
 
 ## المميزات
 
