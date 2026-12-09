@@ -151,3 +151,15 @@ Suggestions and bug reports are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
 **Murtda Eissa** and **Abdullah Ismail**, Information Systems students at Al-Bayan University.
 
 © 2026 All rights reserved.
+
+### Quizzes (design preview)
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/quiz-list-ar.png" alt="Quizzes" width="180" /><br /><sub>Quizzes</sub></td>
+    <td align="center"><img src="docs/screenshots/quiz-type-ar.png" alt="Quiz type" width="180" /><br /><sub>Quiz type</sub></td>
+    <td align="center"><img src="docs/screenshots/quiz-tf-ar.png" alt="True / false" width="180" /><br /><sub>True / false</sub></td>
+    <td align="center"><img src="docs/screenshots/quiz-mcq-ar.png" alt="Multiple choice" width="180" /><br /><sub>Multiple choice</sub></td>
+    <td align="center"><img src="docs/screenshots/quiz-result-ar.png" alt="Result" width="180" /><br /><sub>Result</sub></td>
+  </tr>
+</table>

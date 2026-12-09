@@ -53,20 +53,21 @@ export default function Shell({ children }) {
           <Ico><path d="M3 11l9-8 9 8" /><path d="M5 10v10h14V10" /></Ico>
           <span className="nl">{L("Home", "الرئيسية")}</span>
         </Link>
+        <Link href="/quiz/" className={is("/quiz") ? "active" : ""} onClick={() => setMore(false)}>
+          <Ico><circle cx="12" cy="12" r="9" /><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01" /></Ico>
+          <span className="nl">{L("Quizzes", "اختبارات")}</span>
+        </Link>
         <Link href="/tasks/" className={is("/tasks") ? "active" : ""} onClick={() => setMore(false)}>
           <Ico><rect x="5" y="3" width="14" height="18" rx="2" /><path d="M9 8h6M9 12h6M9 16h4" /></Ico>
           <span className="nl">{L("Tasks", "مهامي")}</span>
         </Link>
         <NotificationBell />
-        <Link href="/about/" className={is("/about") ? "active" : ""} onClick={() => setMore(false)}>
-          <Ico><circle cx="12" cy="12" r="9" /><path d="M12 11v6M12 7.5h.01" /></Ico>
-          <span className="nl">{L("About", "حول")}</span>
-        </Link>
         <button type="button" className="more-btn" aria-expanded={more} onClick={() => setMore((m) => !m)}>
           <Ico><circle cx="5" cy="12" r="1.6" /><circle cx="12" cy="12" r="1.6" /><circle cx="19" cy="12" r="1.6" /></Ico>
           <span className="nl">{L("More", "المزيد")}</span>
         </button>
         <div className={"nav-extra" + (more ? " open" : "")} onClick={() => setMore(false)}>
+          <Link href="/about/" className={is("/about") ? "active" : ""}>{L("About", "حول")}</Link>
           <button type="button" onClick={toggleDark} aria-label={L("Toggle dark mode", "تبديل الوضع الليلي")}>
             {dark ? "☀️" : "🌙"}<span className="xl"> {dark ? L("Light mode", "الوضع الفاتح") : L("Dark mode", "الوضع الليلي")}</span>
           </button>
