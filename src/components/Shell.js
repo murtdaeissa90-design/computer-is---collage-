@@ -9,6 +9,11 @@ import GlobalSearch from "./GlobalSearch";
 import NotificationBell from "./NotificationBell";
 import ChatWidget from "./ChatWidget";
 
+const Ico = ({ children }) => (
+  <svg className="ni" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.9"
+    strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{children}</svg>
+);
+
 /** الهيكل العام للمنصة: الهيدر، التنقل، البحث، الفوتر + حماية الصفحات بتسجيل الدخول */
 export default function Shell({ children }) {
   const { L, dark, toggleDark, toggleLang, lang } = useApp();
@@ -17,6 +22,7 @@ export default function Shell({ children }) {
   const path = usePathname() || "/";
 
   const [showAdmin, setShowAdmin] = useState(false);
+  const [more, setMore] = useState(false);
   const taps = useRef({ n: 0, t: null });
 
   useEffect(() => {
@@ -42,18 +48,31 @@ export default function Shell({ children }) {
 
   return (
     <>
-      <nav>
-        <Link href="/" className={is("/") ? "active" : ""}>{L("🏠 Home", "🏠 الرئيسية")}</Link>
-        <Link href="/tasks/" className={is("/tasks") ? "active" : ""}>{L("📝 Tasks", "📝 مهامي")}</Link>
-        <Link href="/about/" className={is("/about") ? "active" : ""}>{L("ℹ️ About", "ℹ️ حول المنصة")}</Link>
+      <nav aria-label={L("Main navigation", "التنقل الرئيسي")}>
+        <Link href="/" className={is("/") ? "active" : ""} onClick={() => setMore(false)}>
+          <Ico><path d="M3 11l9-8 9 8" /><path d="M5 10v10h14V10" /></Ico>
+          <span className="nl">{L("Home", "الرئيسية")}</span>
+        </Link>
+        <Link href="/tasks/" className={is("/tasks") ? "active" : ""} onClick={() => setMore(false)}>
+          <Ico><rect x="5" y="3" width="14" height="18" rx="2" /><path d="M9 8h6M9 12h6M9 16h4" /></Ico>
+          <span className="nl">{L("Tasks", "مهامي")}</span>
+        </Link>
         <NotificationBell />
-        <button type="button" onClick={toggleDark} aria-label={L("Toggle dark mode", "تبديل الوضع الليلي")}>
-          {dark ? "☀️" : "🌙"}
+        <Link href="/about/" className={is("/about") ? "active" : ""} onClick={() => setMore(false)}>
+          <Ico><circle cx="12" cy="12" r="9" /><path d="M12 11v6M12 7.5h.01" /></Ico>
+          <span className="nl">{L("About", "حول")}</span>
+        </Link>
+        <button type="button" className="more-btn" aria-expanded={more} onClick={() => setMore((m) => !m)}>
+          <Ico><circle cx="5" cy="12" r="1.6" /><circle cx="12" cy="12" r="1.6" /><circle cx="19" cy="12" r="1.6" /></Ico>
+          <span className="nl">{L("More", "المزيد")}</span>
         </button>
-        <button type="button" onClick={toggleLang}>{lang === "ar" ? "English" : "عربي"}</button>
-        <button type="button" onClick={signOut} title={displayName}>
-          {L("Sign out", "تسجيل خروج")}
-        </button>
+        <div className={"nav-extra" + (more ? " open" : "")} onClick={() => setMore(false)}>
+          <button type="button" onClick={toggleDark} aria-label={L("Toggle dark mode", "تبديل الوضع الليلي")}>
+            {dark ? "☀️" : "🌙"}<span className="xl"> {dark ? L("Light mode", "الوضع الفاتح") : L("Dark mode", "الوضع الليلي")}</span>
+          </button>
+          <button type="button" onClick={toggleLang}>{lang === "ar" ? "English" : "عربي"}</button>
+          <button type="button" onClick={signOut} title={displayName}>{L("Sign out", "تسجيل خروج")}</button>
+        </div>
       </nav>
 
       <header>

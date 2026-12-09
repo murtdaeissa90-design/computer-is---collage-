@@ -33,12 +33,18 @@ Students IS gathers the study material of the Information Systems department (le
   <tr>
     <td align="center"><img src="docs/screenshots/home-light-ar.png" alt="Home, light mode, Arabic" width="220" /><br /><sub>Home (light)</sub></td>
     <td align="center"><img src="docs/screenshots/home-dark-ar.png" alt="Home, dark mode, Arabic" width="220" /><br /><sub>Home (dark)</sub></td>
+    <td align="center"><img src="docs/screenshots/home-bottom-tabs-ar.png" alt="Bottom tab bar" width="220" /><br /><sub>Bottom tabs</sub></td>
+    <td align="center"><img src="docs/screenshots/admin-overview-ar.png" alt="Admin overview" width="220" /><br /><sub>Admin overview</sub></td>
     <td align="center"><img src="docs/screenshots/assistant-light.png" alt="Glass assistant, light mode" width="220" /><br /><sub>Glass assistant (light)</sub></td>
     <td align="center"><img src="docs/screenshots/assistant-dark-ar.png" alt="Glass assistant, dark mode, Arabic" width="220" /><br /><sub>Glass assistant (dark, Arabic)</sub></td>
     <td align="center"><img src="docs/screenshots/questions-light.png" alt="Review questions, light mode" width="220" /><br /><sub>Review questions (light)</sub></td>
     <td align="center"><img src="docs/screenshots/questions-dark-ar.png" alt="Review questions, dark mode, Arabic" width="220" /><br /><sub>Review questions (dark, Arabic)</sub></td>
   </tr>
 </table>
+
+## Fonts
+
+Fonts are part of the platform's identity: Amiri (Arabic headings), IBM Plex Sans Arabic (body), Cairo (UI), Sora / Inter / JetBrains Mono (English and numbers). Do not change them without an explicit decision (see `CLAUDE.md`).
 
 ## Features
 
