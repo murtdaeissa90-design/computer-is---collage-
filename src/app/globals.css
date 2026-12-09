@@ -1012,3 +1012,7 @@ header p:nth-of-type(2){font-size:14px;margin-top:10px;}
 }
 @media(max-width:600px){header{padding:34px 16px 4px;}header h1{font-size:28px;}}
 [dir=rtl] .chips span{font-family:var(--ff-ar-ui);}
+
+/* إصلاح: عنوان لوحة الأدمن يبقى أبيض فوق الهيدر الكحلي (قاعدة header العامة كانت تغلبه) */
+.ad-header{display:block;color:#fff;}
+.ad-header h1{color:#fff;margin:0;text-shadow:none;}
