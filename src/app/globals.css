@@ -1014,7 +1014,7 @@ header p:nth-of-type(2){font-size:14px;margin-top:10px;}
 [dir=rtl] .chips span{font-family:var(--ff-ar-ui);}
 
 
-/* ================================================================
+/* =========================================================
    v1.4 — شريط تنقل سفلي على الهاتف، بطاقة أقرب امتحان، المفضلة
    (لا خطوط جديدة: كل النصوص ترث خطوط الموقع الحالية)
    ================================================================ */
@@ -1143,3 +1143,6 @@ body.dark .ad-seg button.on{background:#7db7ff;color:#0f141b;}
 .sx-donut-legend li{display:flex;align-items:center;gap:8px;font-size:13px;margin:7px 0;color:var(--text);}
 .sx-donut-legend i{width:12px;height:12px;border-radius:4px;flex:0 0 12px;}
 .sx-donut-legend span{flex:1;}
+/* إصلاح: عنوان لوحة الأدمن يبقى أبيض فوق الهيدر الكحلي (قاعدة header العامة كانت تغلبه) */
+.ad-header{display:block;color:#fff;}
+.ad-header h1{color:#fff;margin:0;text-shadow:none;}
