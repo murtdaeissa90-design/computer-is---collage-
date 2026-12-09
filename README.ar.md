@@ -97,3 +97,15 @@ npm run build    # ينتج مجلد out
 © 2026 جميع الحقوق محفوظة.
 
 </div>
+
+### الاختبارات (تصميم مقترح)
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/quiz-list-ar.png" alt="الاختبارات" width="180" /><br /><sub>الاختبارات</sub></td>
+    <td align="center"><img src="docs/screenshots/quiz-type-ar.png" alt="نوع الاختبار" width="180" /><br /><sub>نوع الاختبار</sub></td>
+    <td align="center"><img src="docs/screenshots/quiz-tf-ar.png" alt="صح أو خطأ" width="180" /><br /><sub>صح أو خطأ</sub></td>
+    <td align="center"><img src="docs/screenshots/quiz-mcq-ar.png" alt="اختيار من متعدد" width="180" /><br /><sub>اختيار من متعدد</sub></td>
+    <td align="center"><img src="docs/screenshots/quiz-result-ar.png" alt="النتيجة والتصحيح" width="180" /><br /><sub>النتيجة والتصحيح</sub></td>
+  </tr>
+</table>
