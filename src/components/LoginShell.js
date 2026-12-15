@@ -1,6 +1,7 @@
 "use client";
 
 import { useApp } from "./AppProvider";
+import GlassDecor from "./GlassDecor";
 
 /** الخلفية الزرقاء + زر تبديل اللغة، تحيط بنموذج تسجيل الدخول */
 export default function LoginShell({ children }) {
@@ -10,7 +11,10 @@ export default function LoginShell({ children }) {
       <button type="button" className="lg-lang" onClick={toggleLang}>
         {lang === "ar" ? "English" : "عربي"}
       </button>
-      <div className="lg-wrap">{children}</div>
+      <div className="lg-wrap">
+        <GlassDecor disc />
+        {children}
+      </div>
     </main>
   );
 }
