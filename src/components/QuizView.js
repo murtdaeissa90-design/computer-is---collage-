@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useApp } from "./AppProvider";
+import { recordActivity } from "@/lib/activity";
 import { QUIZ_SIZE, MIX, quizSubjects, buildQuiz, isCorrect, loadBest, saveBest } from "@/lib/quiz";
 
 const LETTERS_AR = ["أ", "ب", "ج", "د", "هـ", "و"];
@@ -47,6 +48,7 @@ export default function QuizView() {
     if (idx + 1 >= quiz.length) {
       const score = quiz.filter((q, i) => isCorrect(q, all[i])).length;
       saveBest(subject, score);
+      recordActivity();
       setBest(loadBest());
       setAnswers(all);
       setStage("result");
