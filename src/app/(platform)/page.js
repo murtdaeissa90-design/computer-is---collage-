@@ -6,6 +6,7 @@ import { useApp } from "@/components/AppProvider";
 import { SEMESTERS, DEFAULT_SEMESTER } from "@/data/semesters";
 import { ALL_SUBJECTS } from "@/lib/subjects";
 import { useAuth } from "@/components/AuthProvider";
+import GlassDecor from "@/components/GlassDecor";
 import { loadBest, QUIZ_SIZE } from "@/lib/quiz";
 import { lastWeek } from "@/lib/activity";
 
@@ -99,6 +100,7 @@ export default function HomePage() {
   return (
     <div className="container">
       <section className="dash">
+        <GlassDecor />
         <h2 className="dash-hi">
           {L("Welcome back", "أهلاً بعودتك")}
           {displayName && !displayName.includes("@") ? "، " + displayName.split(" ")[0] : ""}
