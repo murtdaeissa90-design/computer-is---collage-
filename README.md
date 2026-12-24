@@ -163,3 +163,81 @@ Suggestions and bug reports are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
     <td align="center"><img src="docs/screenshots/quiz-result-ar.png" alt="Result" width="180" /><br /><sub>Result</sub></td>
   </tr>
 </table>
+
+## Architecture
+
+The platform is a static Next.js site on Netlify, backed by Supabase (auth, database with RLS, storage and two Edge Functions). Source: `docs/architecture.mmd`.
+
+```mermaid
+flowchart LR
+  subgraph DEV["Development and delivery"]
+    GH["GitHub repo<br/>main branch"]
+    A1["Action: netlify-deploy<br/>npm ci, next build"]
+    A2["Action: deploy-functions<br/>build catalog.json"]
+    GH --> A1
+    GH --> A2
+  end
+
+  subgraph CLIENT["Client: PWA on phone and desktop"]
+    direction TB
+    NX["Next.js 14 static export<br/>React 18, App Router"]
+    PG["Pages<br/>Home, Subject, Quiz, Tasks,<br/>About, Login, Admin"]
+    CMP["Shell, GlobalSearch,<br/>QuizView, ChatWidget,<br/>AdminDashboard"]
+    DAT["Bundled data<br/>semesters, files,<br/>questions, aliases"]
+    LS["Browser storage<br/>favorites, exam dates,<br/>tasks, quiz scores, activity"]
+    NX --> PG --> CMP
+    CMP --> DAT
+    CMP --> LS
+  end
+
+  subgraph HOST["Hosting"]
+    NF["Netlify CDN<br/>static out/ folder"]
+  end
+
+  subgraph SB["Supabase backend"]
+    AU["Auth<br/>students and admin"]
+    DB[("Postgres + RLS<br/>profiles, submissions,<br/>activity_log, notifications")]
+    ST[("Storage<br/>Twix public bucket<br/>pending-uploads private")]
+    F1["Edge Function<br/>approve-submission"]
+    F2["Edge Function<br/>student-assistant"]
+  end
+
+  subgraph EXT["External services"]
+    AN["Anthropic API<br/>Claude"]
+    RS["Resend<br/>email, optional"]
+  end
+
+  A1 -->|deploy| NF
+  NF -->|serves| NX
+  A2 -->|supabase functions deploy| F1
+  A2 --> F2
+
+  CMP -->|sign in| AU
+  CMP -->|read and write with RLS| DB
+  CMP -->|upload and download| ST
+  CMP -->|invoke with user token| F1
+  CMP -->|chat with daily limit| F2
+
+  F1 -->|move pending to approved| ST
+  F1 -->|mark approved, notify| DB
+  F1 -.-> RS
+  F2 -->|check usage| DB
+  F2 --> AN
+
+  classDef blue fill:#2f6fe4,stroke:#173b67,color:#fff
+  classDef gold fill:#f3d28a,stroke:#e3b04b,color:#2b2004
+  classDef navy fill:#173b67,stroke:#0f2a4a,color:#fff
+  class NX,PG,CMP,DAT,LS blue
+  class DB,ST,AU navy
+  class F1,F2,NF gold
+
+  style DEV fill:#f7f9fd,stroke:#9fb4d8,color:#173b67
+  style CLIENT fill:#eaf1fe,stroke:#2f6fe4,color:#173b67
+  style HOST fill:#fdf6e3,stroke:#e3b04b,color:#173b67
+  style SB fill:#eef2f8,stroke:#173b67,color:#173b67
+  style EXT fill:#f7f9fd,stroke:#9fb4d8,color:#173b67
+  classDef plain fill:#ffffff,stroke:#9fb4d8,color:#173b67
+  class GH,A1,A2,AN,RS plain
+```
+
+![Architecture diagram](docs/architecture.png)
