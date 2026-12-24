@@ -112,6 +112,8 @@ npm run build    # ينتج مجلد out
 
 ## البنية التقنية
 
+[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/murtdaeissa90-design/computer-is---collage-) — ويكي مولَّد بالذكاء الاصطناعي لهذا المستودع، تسأله عن أي جزء من الكود.
+
 المنصة موقع Next.js ثابت على Netlify، وخلفه Supabase (الدخول وقاعدة البيانات بسياسات RLS والتخزين ودالتان خلفيتان). المصدر: `docs/architecture.mmd`.
 
 ```mermaid

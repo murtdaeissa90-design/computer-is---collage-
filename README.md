@@ -65,6 +65,8 @@ Fonts are part of the platform's identity: Amiri (Arabic headings), IBM Plex San
 
 ## Architecture
 
+[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/murtdaeissa90-design/computer-is---collage-) — an AI-generated wiki of this repository where you can ask questions about the code.
+
 ```mermaid
 flowchart LR
     S([Students and admins]) --> W["Next.js static site<br/>(Netlify, PWA)"]
