@@ -6,6 +6,7 @@ import { useApp } from "./AppProvider";
 import { findSubject } from "@/lib/subjects";
 import { MATERIALS } from "@/data/semesters";
 import { trackView } from "@/lib/track";
+import { recordActivity } from "@/lib/activity";
 
 const EXAM_KEY = "exam_dates";
 
@@ -32,7 +33,10 @@ export default function SubjectView({ slug }) {
 
   // إحصاءات: تسجيل دخول المادة
   useEffect(() => {
-    if (subject) trackView(subject.name);
+    if (subject) {
+      trackView(subject.name);
+      recordActivity();
+    }
   }, [subject]);
 
   if (!subject) {
