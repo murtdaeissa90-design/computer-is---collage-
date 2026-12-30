@@ -1425,3 +1425,52 @@ body.dark .dash-ring b,body.dark .dash-card h3{color:#7db7ff;}
     .dash .gx-orb.c{display:none;}
     .dash .gx-orb.a{top:34%;}
 }
+
+/* ================================================================
+   إصلاح زر «المزيد» + توحيد شكل الإحصاء في الأدمن مع الرئيسية
+   ================================================================ */
+/* السبب: nav كان فيه overflow:hidden و backdrop-filter، فصارت قائمة «المزيد» (position:fixed) محصورة داخل الشريط ومقصوصة.
+   الحل: طبقة الزجاج في nav::before، وnav نفسه بلا قص ولا backdrop-filter. */
+@media(max-width:700px){
+    nav{
+        overflow:visible !important;background:none !important;border:0 !important;box-shadow:none !important;
+        -webkit-backdrop-filter:none !important;backdrop-filter:none !important;
+    }
+    nav::before{
+        content:"";position:absolute;z-index:0;top:0;bottom:0;left:0;right:0;width:auto;height:auto;
+        inset-inline-end:0;transform:none;border-radius:40px;pointer-events:none;overflow:hidden;
+        background:
+            radial-gradient(ellipse 46% 60% at 80% 0%,rgba(255,255,255,.8),rgba(255,255,255,0) 70%),
+            linear-gradient(180deg,rgba(255,255,255,.62),rgba(255,255,255,.34));
+        border:1px solid rgba(255,255,255,.9);
+        box-shadow:0 16px 36px rgba(23,59,103,.24),inset 0 1px 0 #fff,inset 0 -1px 0 rgba(255,255,255,.5);
+        -webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);
+    }
+    body.dark nav::before{
+        background:
+            radial-gradient(ellipse 46% 60% at 80% 0%,rgba(255,255,255,.28),rgba(255,255,255,0) 70%),
+            linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.04));
+        border-color:rgba(255,255,255,.4);
+        box-shadow:0 18px 40px rgba(2,8,40,.55),inset 0 1px 0 rgba(255,255,255,.5);
+    }
+    nav a,nav button,.nb-wrap > button{position:relative;z-index:1;}
+    .nb-wrap{z-index:1;}
+    @supports not ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){
+        nav::before{background:var(--card);}
+    }
+}
+/* بطاقات KPI في تبويب الإحصاءات بنفس لغة بطاقات الرئيسية */
+.sx-kpi{background:var(--glass);border:1px solid var(--glass-bd);box-shadow:var(--glass-sh);border-radius:22px;
+    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);}
+.sx-kpi-val{color:var(--accent);}
+@media(max-width:700px){
+    /* رابط «حول» داخل قائمة المزيد بنفس شكل بقية العناصر */
+    .nav-extra a{flex-direction:row;width:100%;justify-content:flex-start;gap:8px;padding:12px 14px;font-size:15px;border-radius:18px;}
+    /* الوضع الليلي: حبة العنصر النشط ذهبية زجاجية ونصها مقروء */
+    body.dark nav a.active{
+        color:#f6d98f;
+        background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.22),rgba(227,176,75,.34) 60%,rgba(227,176,75,.18));
+        border:1px solid rgba(243,210,138,.85);
+        box-shadow:0 6px 16px rgba(227,176,75,.35),inset 0 1px 0 rgba(255,255,255,.35);
+    }
+}

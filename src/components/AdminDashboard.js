@@ -248,18 +248,24 @@ export default function AdminDashboard() {
               </div>
             </div>
 
-            <div className="ad-stats">
-              <div className="ad-stat pending">
-                <div className="num mono">{stats ? stats.pending : "–"}</div>
-                <div>{L("⏳ Pending review", "⏳ بانتظار المراجعة")}</div>
+            <div className="dash-stats">
+              <div className="dash-tile">
+                <span className="dash-ib gold" aria-hidden="true">⏳</span>
+                <small>{L("Pending review", "بانتظار المراجعة")}</small>
+                <b className="mono">{stats ? stats.pending : "–"}</b>
+                <em>{L("files", "ملفات")}</em>
               </div>
-              <div className="ad-stat approved">
-                <div className="num mono">{stats ? stats.approved : "–"}</div>
-                <div>{L("✅ Approved", "✅ موافق عليها")}</div>
+              <div className="dash-tile">
+                <span className="dash-ib" aria-hidden="true">✓</span>
+                <small>{L("Approved", "موافق عليها")}</small>
+                <b className="mono">{stats ? stats.approved : "–"}</b>
+                <em>{L("files", "ملفات")}</em>
               </div>
-              <div className="ad-stat students">
-                <div className="num mono">{Array.isArray(students) ? students.length : "–"}</div>
-                <div>{L("🎓 Students", "🎓 الطلاب")}</div>
+              <div className="dash-tile">
+                <span className="dash-ib gold" aria-hidden="true">🎓</span>
+                <small>{L("Students", "الطلاب")}</small>
+                <b className="mono">{Array.isArray(students) ? students.length : "–"}</b>
+                <em>{L("registered", "مسجّلون")}</em>
               </div>
             </div>
 
